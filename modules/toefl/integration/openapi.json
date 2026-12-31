@@ -1,0 +1,440 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Pace TOEFL · Host API",
+    "version": "1.0.0",
+    "description": "Read-only learning module contract. Set the server URL to the origin plus mount prefix. Keep tokens on the host backend."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:4273"
+    },
+    {
+      "url": "http://127.0.0.1:4281/toefl"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/manifest": {
+      "get": {
+        "operationId": "discover",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Manifest"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog": {
+      "get": {
+        "operationId": "listLessons",
+        "security": [
+          {
+            "integrationToken": []
+          },
+          {
+            "localSession": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/summary": {
+      "get": {
+        "operationId": "getSummary",
+        "security": [
+          {
+            "integrationToken": []
+          },
+          {
+            "localSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Offset",
+            "required": false,
+            "description": "Minutes west of UTC. For UTC+8 send -480. Defaults to server local day.",
+            "schema": {
+              "type": "integer",
+              "minimum": -840,
+              "maximum": 840
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Summary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "integrationToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Server-to-server only. Configure INTEGRATION_TOKEN."
+      },
+      "localSession": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Pace",
+        "description": "Same-origin app only. Send 1 plus session cookie if protected."
+      }
+    },
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        },
+        "required": ["status"]
+      },
+      "Manifest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "const": "pace.toefl"
+          },
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "const": 1
+          },
+          "baseUrl": {
+            "type": "string"
+          },
+          "entry": {
+            "type": "string"
+          },
+          "links": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "api": {
+            "type": "object",
+            "properties": {
+              "summary": {
+                "type": "string"
+              },
+              "catalog": {
+                "type": "string"
+              },
+              "health": {
+                "type": "string"
+              }
+            },
+            "required": ["summary", "catalog", "health"]
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "commands": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": ["id", "name", "version", "baseUrl", "entry", "links", "api", "events", "commands"]
+      },
+      "Catalog": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "const": "pace.toefl"
+          },
+          "version": {
+            "const": 1
+          },
+          "lessons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "skill": {
+                  "enum": ["listening", "reading", "speaking", "writing"]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "en": {
+                  "type": "string"
+                },
+                "section": {
+                  "type": "string"
+                },
+                "level": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "track": {
+                  "enum": ["iBT"]
+                },
+                "minutes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "route": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "skill",
+                "title",
+                "en",
+                "section",
+                "level",
+                "track",
+                "minutes",
+                "route",
+                "href"
+              ]
+            }
+          }
+        },
+        "required": ["id", "version", "lessons"]
+      },
+      "Summary": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "goal": {
+            "type": "object",
+            "properties": {
+              "band": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 6,
+                "multipleOf": 0.5
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "track": {
+                "enum": ["iBT"]
+              }
+            },
+            "required": ["band", "minutes", "track"]
+          },
+          "today": {
+            "type": "object",
+            "properties": {
+              "seconds": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "completed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": ["seconds", "completed", "total"]
+          },
+          "due": {
+            "type": "object",
+            "properties": {
+              "words": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "errors": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": ["words", "errors"]
+          },
+          "streak": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "route": {
+                  "type": "string"
+                },
+                "minutes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "done": {
+                  "type": "boolean"
+                }
+              },
+              "required": ["title", "route", "minutes", "done"]
+            }
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "enum": ["listening", "reading", "speaking", "writing"]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "attempts": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "accuracy": {
+                  "description": "Objective accuracy only. Writing includes Build a Sentence only.",
+                  "type": ["integer", "null"],
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": ["id", "name", "attempts", "accuracy"]
+            }
+          }
+        },
+        "required": ["revision", "day", "goal", "today", "due", "streak", "tasks", "skills"]
+      }
+    }
+  }
+}

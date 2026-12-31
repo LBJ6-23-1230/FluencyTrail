@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/mark.svg" />
+    <title>自由阅读 · Pace</title>
+    <style>
+      body {
+        font: 16px/1.7 system-ui;
+        background: #f5f7ff;
+        color: #162b51;
+        padding: 6vw;
+      }
+      main {
+        max-width: 500px;
+        margin: auto;
+        background: white;
+        padding: 32px;
+        border-radius: 20px;
+      }
+      a {
+        color: #3355bb;
+        text-decoration: none;
+      }
+      input,
+      button {
+        font: inherit;
+        padding: 10px 16px;
+        border: 1px solid #ccd4f2;
+        border-radius: 10px;
+      }
+      button {
+        color: white;
+        background: #3755bd;
+        cursor: pointer;
+      }
+      input {
+        width: 90px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="/">← 学习中心</a>
+      <h1>自由阅读</h1>
+      <p>选一本书读十分钟，再用一句话概括这段内容。</p>
+      <form>
+        <label
+          >今天累计阅读
+          <input type="number" name="minutes" min="1" max="240" required value="10" /> 分钟</label
+        >
+        <p>再次保存会更新今天的总时间。</p>
+        <button>保存并返回学习中心</button>
+      </form>
+      <p role="alert"></p>
+    </main>
+    <script src="./page.js"></script>
+  </body>
+</html>

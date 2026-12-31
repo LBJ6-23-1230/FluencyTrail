@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "ielts",
+    "id": "pace.ielts",
+    "name": "雅思",
+    "label": "IELTS",
+    "theme": "jade",
+    "art": "london",
+    "enabled": true
+  },
+  {
+    "slug": "toefl",
+    "id": "pace.toefl",
+    "name": "托福",
+    "label": "TOEFL iBT",
+    "theme": "blue",
+    "art": "newyork",
+    "enabled": true
+  },
+  {
+    "slug": "postgrad",
+    "id": "yuhang.postgrad",
+    "name": "考研英语",
+    "label": "一 / 二",
+    "theme": "violet",
+    "art": "campus",
+    "enabled": true
+  },
+  {
+    "slug": "cet",
+    "id": "yuhang.cet",
+    "name": "四六级",
+    "label": "CET",
+    "theme": "amber",
+    "art": "harbor",
+    "enabled": true
+  },
+  {
+    "slug": "reading",
+    "id": "pace.reading",
+    "name": "自由阅读",
+    "label": "Reading",
+    "theme": "violet",
+    "enabled": false,
+    "build": false
+  }
+]
